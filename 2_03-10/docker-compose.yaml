@@ -4,8 +4,14 @@ services:
     environment:
       REQUEST_ORIGIN: "http://localhost:5001"
       REDIS_HOST: redis
+      POSTGRES_HOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${DWD_DB_PASSWORD:-dwd_demo}"
+      POSTGRES_DATABASE: messages
     depends_on:
       redis:
+        condition: service_healthy
+      db:
         condition: service_healthy
     restart: unless-stopped
     ports:
@@ -23,3 +29,15 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${DWD_DB_PASSWORD:-dwd_demo}"
+      POSTGRES_DB: messages
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "messages"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
