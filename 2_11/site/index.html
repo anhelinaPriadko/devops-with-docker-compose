@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Blocks</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #e8eee8;
+    color: #173c36;
+    font: 17px system-ui;
+}
+
+main {
+    width: min(92%,460px);
+    padding: 30px;
+    background: white;
+    border-radius: 24px;
+}
+
+h1 {
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 14px 0;
+}
+
+input {
+    width: 90px;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #79968f;
+    border-radius: 8px;
+}
+
+output {
+    display: block;
+    background: #143f36;
+    color: #dcfa91;
+    padding: 20px;
+    border-radius: 14px;
+    font-size: 1.5rem;
+    margin-top: 24px;
+}
+</style>
+
+<main>
+    <h1>Study Blocks</h1>
+    <p>Plan your study time with a break between sessions.</p>
+
+    <form id="plan">
+        <label>
+            Sessions
+            <input type="number" min="1" max="24" value="4" required>
+        </label>
+
+        <label>
+            Focus (min)
+            <input type="number" min="1" max="180" value="25" required>
+        </label>
+
+        <label>
+            Break (min)
+            <input type="number" min="0" max="60" value="5" required>
+        </label>
+    </form>
+
+    <output aria-live="polite"></output>
+</main>
+
+<script>
+const form = document.querySelector('#plan')
+const result = document.querySelector('output')
+
+function update() {
+    const [n, focus, pause] =
+        [...form.elements].map(x => x.valueAsNumber)
+
+    const total = n * focus + (n - 1) * pause
+
+    result.textContent = form.checkValidity()
+        ? 'Total: ' + Math.floor(total / 60)
+          + ' h ' + total % 60 + ' min'
+        : 'Check the values above'
+}
+
+form.oninput = update
+update()
+</script>
+</html>
