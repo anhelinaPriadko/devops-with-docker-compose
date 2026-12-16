@@ -14,13 +14,9 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
 
   frontend:
     image: anheliina/dwd-frontend:2.9
-    ports:
-      - "127.0.0.1:5001:5001"
 
   redis:
     image: redis:7-alpine
